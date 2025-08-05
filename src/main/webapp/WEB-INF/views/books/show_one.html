@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ShowOne</title>
+</head>
+<body>
+
+<p th:text="'Название: ' + ${book.getTitle()}">FullName</p>
+<p th:text="'Автор: ' + ${book.getAuthor()}">Year</p>
+
+<div th:if="${book.owner == null}">
+    <form th:method="PATCH" th:action="@{/books/{id}/set_person(id=${book.id})}">
+        <label for="person">Выберите человека:</label>
+        <select name="personId" id="person">
+            <option th:each="person : ${people}"
+                    th:value="${person.id}"
+                    th:text="${person.fullName}">
+            </option>
+        </select>
+        <input type="submit" value="Назначить владельца"/>
+    </form>
+</div>
+
+<div th:if="${book.owner != null}">
+    <p th:text="'Книга принадлежит: ' + ${book.owner.fullName}"></p>
+    <form th:method="PATCH" th:action="@{/books/{id}/free(id=${book.id})}">
+        <input type="submit" value="Освободить книгу">
+    </form>
+</div>
+
+<a th:href="@{/books/{id}/edit(id=${book.getId()})}">Изменить</a>
+
+<form th:method="DELETE" th:action="@{/books/{id}(id=${book.getId()})}">
+    <input type="submit" value="Удалить"/>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sort</title>
+</head>
+<body>
+
+<div th:each="book : ${sortBooks}">
+    <a
+            th:href="@{/books/{id}(id=${book.getId()})}"
+            th:text="${book.getTitle()} + ', ' + ${book.getAuthor()} + ', ' + ${book.year}">User</a>
+</div>
+<br>
+<div>
+    <a th:href="@{/books/new}">Добавить новую книгу</a>
+</div>
+<br>
+<div>
+    <a th:href="@{/people}">Перейти на страницу людей</a>
+</div>
+
+</body>
+</html>

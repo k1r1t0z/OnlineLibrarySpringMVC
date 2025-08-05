@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search</title>
+</head>
+<body>
+
+<form th:action="@{/books/search}" method="get">
+    <input type="text" name="title" placeholder="Введите название книги">
+    <button type="submit">Поиск</button>
+</form>
+
+<h2>Результаты поиска</h2>
+
+<!-- Если книги найдены -->
+<div th:if="${#lists.isEmpty(books) == false}">
+    <ul>
+        <li th:each="book : ${books}">
+            <span th:text="${book.title}">Название</span> —
+            <span th:text="${book.author}">Автор</span> —
+            <span th:text="${book.year}">Год</span>
+        </li>
+    </ul>
+</div>
+
+<!-- Если книги не найдены -->
+<div th:if="${#lists.isEmpty(books)}">
+    <p>Ничего не найдено по вашему запросу.</p>
+</div>
+
+</body>
+</html>
